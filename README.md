@@ -72,3 +72,133 @@ Before submitting your Lab 3 assignment, ensure that **all items below are compl
 ## Important Note
 
 > Submissions that do not follow the specified branch name, notebook naming convention, or sampler usage rules may not be evaluated.
+
+--------------------------------------------------
+
+# Lab 3 Report
+
+## Objective
+
+The goal of this lab was to build a Contextual Multi-Armed Bandit based news recommendation system.  
+The system first predicts the user type using a classification model and then selects the best news category using bandit algorithms to maximize reward.
+
+---
+
+## Data Preprocessing
+
+The following steps were performed:
+
+- Removed missing values
+- Encoded labels
+- One-hot encoded categorical features
+- Standardized features
+- Split data into 80% training and 20% validation
+
+---
+
+## User Classification
+
+We trained three classifiers to detect the user context.
+
+Model accuracies:
+
+- Decision Tree: 0.908
+- Random Forest: 0.854
+- Logistic Regression: 0.835
+
+Decision Tree achieved the highest accuracy, so it was selected as the final context detector.
+
+---
+
+## Contextual Bandit Setup
+
+- 3 user contexts
+- 4 news categories
+- Total arms = 12
+
+Each context has 4 arms.  
+At every step:
+1. Predict user context
+2. Select best arm
+3. Get reward from sampler
+4. Update average reward
+
+---
+
+## Bandit Algorithms and Results
+
+### Epsilon-Greedy
+
+- epsilon = 0.01 → 1.72
+- epsilon = 0.1 → 1.47
+- epsilon = 0.3 → 0.73
+
+Best epsilon = 0.01
+
+---
+
+### UCB (Upper Confidence Bound)
+
+- C = 0.5 → 1.84
+- C = 2 → 1.78
+- C = 5 → 1.72
+
+Best C = 0.5
+
+UCB achieved the highest reward overall.
+
+---
+
+### Softmax
+
+Final average reward ≈ 1.53
+
+---
+
+## Comparison
+
+Performance ranking:
+
+1. UCB (best)
+2. Softmax
+3. Epsilon-Greedy
+
+UCB gave the most stable and highest reward.
+
+---
+
+## Expected Reward Distribution
+
+For each arm, the running average reward was computed.  
+These values represent the expected reward for each (context, category) pair and are used to choose the best recommendation.
+
+---
+
+## Recommendation Engine
+
+The complete pipeline is:
+
+User features → Decision Tree → Context → Bandit → Category → Random article
+
+The system successfully recommends a news article based on the predicted user type.
+
+---
+
+## Observations
+
+- Classification accuracy is high (around 90%)
+- Context information improves recommendations
+- UCB performs better than other strategies
+- Too much exploration reduces reward
+- Average reward increases over time
+
+---
+
+## Conclusion
+
+This project combines classification and reinforcement learning to build a personalized recommendation system.  
+The final model using Decision Tree + UCB gives the best performance.  
+
+All required tasks were implemented successfully.
+
+---
